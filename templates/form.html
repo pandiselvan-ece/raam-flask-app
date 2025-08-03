@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Group Picker - Raam Academy</title>
+  <style>
+    /* Reset and box sizing */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body, html {
+      margin: 0;
+      height: 100%;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #eef2f3, #8e9eab);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      padding: 40px 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 450px;
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 2.5rem; /* big font */
+      margin-bottom: 30px;
+      color: #333;
+    }
+
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 18px;
+      font-size: 1.3rem;
+      border-radius: 10px;
+      border: 1px solid #aaa;
+      margin: 15px 0;
+      outline-offset: 2px;
+    }
+
+    button {
+      width: 100%;
+      padding: 18px;
+      font-size: 1.5rem;
+      border-radius: 10px;
+      border: none;
+      background-color: #4CAF50;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      margin-top: 15px;
+    }
+
+    button:hover {
+      background-color: #388e3c;
+    }
+
+    .error {
+      color: red;
+      font-size: 1.2rem;
+      margin-top: 12px;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 480px) {
+      h2 {
+        font-size: 2rem;
+      }
+      input[type="text"],
+      select, button {
+        font-size: 1.1rem;
+        padding: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Choose Your Group Number (1 to 20)</h2>
+    <form method="POST">
+      <input type="text" name="name" placeholder="Enter your name" required />
+      <select name="number" required>
+        <option value="" disabled selected>Select a number</option>
+        {% for num in available_numbers %}
+        <option value="{{ num }}">{{ num }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit">Submit</button>
+    </form>
+
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+  </div>
+</body>
+</html>
